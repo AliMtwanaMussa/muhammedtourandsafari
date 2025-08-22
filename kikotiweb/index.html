@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammed Tour and Zanzibar Excursions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <style>
+        .hero-slide {
+            background-size: cover;
+            background-position: center;
+            transition: opacity 1s ease-in-out;
+        }
+        
+        .safari-card {
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        
+        .safari-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .safari-card .card-image {
+            overflow: hidden;
+        }
+        
+        .safari-card img {
+            transition: transform 0.5s ease;
+        }
+        
+        .safari-card:hover img {
+            transform: scale(1.1);
+        }
+        
+        @media (max-width: 768px) {
+            .hero-content {
+                padding-top: 100px;
+                padding-bottom: 100px;
+            }
+        }
+        
+        /* Custom styles for safari cards carousel */
+        .safari-carousel {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            margin-bottom: 1rem;
+            padding: 10px 0;
+        }
+        
+        .safari-carousel::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .safari-carousel > div {
+            flex: 0 0 auto;
+            width: 300px;
+            margin-right: 1.5rem;
+            scroll-snap-align: start;
+        }
+        
+        .carousel-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .carousel-btn {
+            background-color: #047857;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .carousel-btn:hover {
+            background-color: #059669;
+            transform: scale(1.1);
+        }
+        
+        /* Typewriter effect */
+        .typewriter-text {
+            overflow: hidden;
+            border-right: .15em solid #f59e0b;
+            white-space: nowrap;
+            margin: 0 auto;
+            letter-spacing: .05em;
+            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #f59e0b; }
+        }
+        
+        /* Floating animation */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        /* Pulse animation */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #047857;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #065f46;
+        }
+        
+        /* Auto scroll animation */
+        @keyframes auto-scroll {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(calc(-300px * 5 - 1.5rem * 5));
+            }
+        }
+        
+        .auto-scroll {
+            animation: auto-scroll 30s linear infinite;
+            width: calc(300px * 10 + 1.5rem * 10);
+        }
+        
+        .carousel-container {
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .carousel-container:hover .auto-scroll {
+            animation-play-state: paused;
+        }
+        
+        /* Mobile menu */
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        
+        /* Hero slider dots */
+        .slider-dots {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .slider-dot.active {
+            background-color: white;
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50">
+    <!-- Header -->
+    <header class="bg-green-800 text-white sticky top-0 z-50 shadow-md">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <div class="w-12 h-12 rounded-full bg-amber-500 flex items-center justify-center mr-3 floating">
+                    <i class="fas fa-mountain-sun text-white text-2xl"></i>
+                </div>
+                <h1 class="text-2xl font-bold">MUHAMMED TOUR & SAFARI</h1>
+            </div>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#" class="hover:text-amber-400 transition duration-300">Home</a>
+                <a href="#safaris" class="hover:text-amber-400 transition duration-300">Safari Tours</a>
+                <a href="#about" class="hover:text-amber-400 transition duration-300">About Us</a>
+                <a href="#contact" class="hover:text-amber-400 transition duration-300">Contact</a>
+                <a href="#gallery" class="hover:text-amber-400 transition duration-300">Gallery</a>
+            </nav>
+            <button id="mobileMenuButton" class="md:hidden text-white text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu fixed inset-0 bg-green-900 z-50 p-6 md:hidden">
+        <div class="flex justify-between items-center mb-10">
+            <div class="flex items-center">
+                <div class="w-12 h-12 rounded-full bg-amber-500 flex items-center justify-center mr-3">
+                    <i class="fas fa-mountain-sun text-white text-2xl"></i>
+                </div>
+                <h1 class="text-2xl font-bold text-white">MUHAMMED TOUR & SAFARI</h1>
+            </div>
+            <button id="closeMenuButton" class="text-white text-3xl">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="flex flex-col space-y-8 text-center">
+            <a href="#" class="text-white text-2xl hover:text-amber-400 transition duration-300">Home</a>
+            <a href="#safaris" class="text-white text-2xl hover:text-amber-400 transition duration-300">Safari Tours</a>
+            <a href="#about" class="text-white text-2xl hover:text-amber-400 transition duration-300">About Us</a>
+            <a href="#contact" class="text-white text-2xl hover:text-amber-400 transition duration-300">Contact</a>
+            <a href="#gallery" class="text-white text-2xl hover:text-amber-400 transition duration-300">Gallery</a>
+        </nav>
+        <div class="absolute bottom-10 left-0 right-0 flex justify-center space-x-6">
+            <a href="#" class="w-12 h-12 rounded-full bg-green-700 flex items-center justify-center hover:bg-amber-500 transition duration-300">
+                <i class="fab fa-facebook-f text-white"></i>
+            </a>
+            <a href="#" class="w-12 h-12 rounded-full bg-green-700 flex items-center justify-center hover:bg-amber-500 transition duration-300">
+                <i class="fab fa-instagram text-white"></i>
+            </a>
+            <a href="#" class="w-12 h-12 rounded-full bg-green-700 flex items-center justify-center hover:bg-amber-500 transition duration-300">
+                <i class="fab fa-twitter text-white"></i>
+            </a>
+            <a href="https://wa.me/255718665620" class="w-12 h-12 rounded-full bg-green-700 flex items-center justify-center hover:bg-green-500 transition duration-300">
+                <i class="fab fa-whatsapp text-white"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Hero Slider -->
+    <section class="relative h-screen overflow-hidden" id="hero-slider">
+        <!-- Slides -->
+        <div class="hero-slide absolute inset-0 flex items-center justify-center text-center text-white opacity-0" style="background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('images/zebra.jpg');">
+            <div class="hero-content container mx-auto px-4">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6">Nature and Wildlife Excursions</h1>
+                <p class="text-xl md:text-2xl mb-8">Explore wildlife parks, majestic mountains and captivating coastlines of Tanzania</p>
+                <div class="flex flex-col md:flex-row justify-center gap-4">
+                    <a href="#safaris" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-3 px-6 rounded-full text-lg transition duration-300 transform hover:scale-105 pulse">
+                        Our Safaris
+                    </a>
+                    <a href="#about" class="bg-transparent hover:bg-white hover:text-green-800 text-white font-bold py-3 px-6 border-2 border-white rounded-full text-lg transition duration-300 transform hover:scale-105">
+                        Learn More
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-slide absolute inset-0 flex items-center justify-center text-center text-white opacity-0" style="background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('images/mnembabeauty.jpg');">
+            <div class="hero-content container mx-auto px-4">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6">Unforgettable Zanzibar Tours</h1>
+                <p class="text-xl md:text-2xl mb-8">Discover pristine beaches, spice farms, and historic Stone Town</p>
+                <div class="flex flex-col md:flex-row justify-center gap-4">
+                    <a href="#safaris" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-3 px-6 rounded-full text-lg transition duration-300 transform hover:scale-105 pulse">
+                        Our Safaris
+                    </a>
+                    <a href="#about" class="bg-transparent hover:bg-white hover:text-green-800 text-white font-bold py-3 px-6 border-2 border-white rounded-full text-lg transition duration-300 transform hover:scale-105">
+                        Learn More
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-slide absolute inset-0 flex items-center justify-center text-center text-white opacity-0" style="background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('images/jozani4.jpg');">
+            <div class="hero-content container mx-auto px-4">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6">Adventure Awaits</h1>
+                <p class="text-xl md:text-2xl mb-8">Jozani Forest, explore national parks, and see Zanzibar wildlife up close</p>
+                <div class="flex flex-col md:flex-row justify-center gap-4">
+                    <a href="#safaris" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-3 px-6 rounded-full text-lg transition duration-300 transform hover:scale-105 pulse">
+                        Our Safaris
+                    </a>
+                    <a href="#about" class="bg-transparent hover:bg-white hover:text-green-800 text-white font-bold py-3 px-6 border-2 border-white rounded-full text-lg transition duration-300 transform hover:scale-105">
+                        Learn More
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slider Dots -->
+        <div class="slider-dots">
+            <div class="slider-dot active" data-index="0"></div>
+            <div class="slider-dot" data-index="1"></div>
+            <div class="slider-dot" data-index="2"></div>
+        </div>
+    </section>
+
+    <!-- Popular Safaris Section -->
+    <section id="safaris" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl font-bold text-green-800 mb-4">Our Popular Safaris</h2>
+                <div class="w-24 h-1 bg-amber-500 mx-auto"></div>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">Choose from our best safari packages of this year, customized just for you.</p>
+            </div>
+            
+            <div class="carousel-container">
+                <div class="safari-carousel auto-scroll" id="safariCarousel">
+                    <!-- Safari 1 -->
+                    <div class="safari-card bg-white rounded-lg overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                        <div class="relative card-image">
+                            <img src="images/mikumi1.jpg" alt="Lions resting under a tree in Serengeti National Park during sunset" class="w-full h-64 object-cover">
+                            <div class="absolute top-4 right-4 bg-amber-500 text-white px-3 py-1 rounded-full text-sm font-bold">
+                                5 Days
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-green-800 mb-2">Serengeti Migration</h3>
+                            <p class="text-gray-600 mb-4">Witness the great wildlife migration in Serengeti National Park.</p>
+                            <div class="flex justify-between items-center">
+                                <button class="bg-green-700 hover:bg-green-800 text-white px-4 py-2 rounded-full text-sm transition duration-300 transform hover:scale-105">
+                                    Book Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Safari 2 -->
+                    <div class="safari-card bg-white rounded-lg overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                        <div class="relative card-image">
+                            <img src="images/ngorongoro.jpg" alt="Mount Kilimanjaro with clouds covering its snowy peak" class="w-full h-64 object-cover">
+                            <div class="absolute top-4 right-4 bg-amber-500 text-white px-3 py-1 rounded-full text-sm font-bold">
+                                7 Days
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-green-800 mb-2">mikumi National Park</h3>
+                            <p class="text-gray-600 mb-4">Great wildlife  through the Machame route</p>
+                            <div class="flex justify-between items-center">
+                                <button class="bg-green-700 hover:bg-green-800 text-white px-4 py-2 rounded-full text-sm transition duration-300 transform hover:scale-105">
+                                    Book Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Safari 3 -->
+                    <div class="safari-card bg-white rounded-lg overflow-hidden" data-aos="fade-up" data-aos-delay="300">
+                        <div class="relative card-image">
+                            <img src="images/jozani3.jpg" alt="Colorful birds at Lake Manyara after rainfall" class="w-full h-64 object-cover">
+                            <div class="absolute top-4 right-4 bg-amber-500 text-white px-3 py-1 rounded-full text-sm font-bold">
+                                4 Days
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-green-800 mb-2">Jozani Forest</h3>
+                            <p class="text-gray-600 mb-4">Discover Jozani Forest, home to the rare Pygmy Red Colobus monkeys and unique plants of Zanzibar's</p>
+                            <div class="flex justify-between items-center">
+                           
+                                <button class="bg-green-700 hover:bg-green-800 text-white px-4 py-2 rounded-full text-sm transition duration-300 transform hover:scale-105">
+                                    Book Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Safari 4 -->
+                    <div class="safari-card bg-white rounded-lg overflow-hidden" data-aos="fade-up" data-aos-delay="400">
+                        <div class="relative card-image">
+                            <img src="images/zanzibar1.jpg" alt="Zanzibar coastline with turquoise waters" class="w-full h-64 object-cover">
+                            <div class="absolute top-4 right-4 bg-amber-500 text-white px-3 py-1 rounded-full text-sm font-bold">
+                                6 Days
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-green-800 mb-2">Zanzibar historical charm</h3>
+                            <p class="text-gray-600 mb-4">Enjoy a beach holiday with historical charm and captivating scenery.</p>
+                            <div class="flex justify-between items-center">
+                                
+                                <button class="bg-green-700 hover:bg-green-800 text-white px-4 py-2 rounded-full text-sm transition duration-300 transform hover:scale-105">
+                                    Book Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Safari 5 -->
+                    <div class="safari-card bg-white rounded-lg overflow-hidden" data-aos="fade-up" data-aos-delay="500">
+                        <div class="relative card-image">
+                            <img src="images/spice2.jpg" alt="Elephants in Tarangire National Park" class="w-full h-64 object-cover">
+                            <div class="absolute top-4 right-4 bg-amber-500 text-white px-3 py-1 rounded-full text-sm font-bold">
+                                3 Days
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-green-800 mb-2">Zanzibar Spice Farm</h3>
+                            <p class="text-gray-600 mb-4">    Explore a vibrant Zanzibar Spice Farmlike cloves and experience traditional farming .</p>
+                            <div class="flex justify-between items-center">
+                            
+                                <button class="bg-green-700 hover:bg-green-800 text-white px-4 py-2 rounded-full text-sm transition duration-300 transform hover:scale-105">
+                                    Book Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Duplicate cards for infinite scroll effect -->
+                    <!-- Safari 1 -->
+                    <div class="safari-card bg-white rounded-lg overflow-hidden">
+                        <div class="relative card-image">
+                            <img src="images/mikumi1.jpg" alt="Lions resting under a tree in Serengeti National Park during sunset" class="w-full h-64 object-cover">
+                            <div class="absolute top-4 right-4 bg-amber-500 text-white px-3 py-1 rounded-full text-sm font-bold">
+                                5 Days
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-green-800 mb-2">Serengeti Migration</h3>
+                            <p class="text-gray-600 mb-4">Witness the great wildlife migration in Serengeti National Park.</p>
+                            <div class="flex justify-between items-center">
+                               
+                                <button class="bg-green-700 hover:bg-green-800 text-white px-4 py-2 rounded-full text-sm transition duration-300 transform hover:scale-105">
+                                    Book Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Safari 2 -->
+                    <div class="safari-card bg-white rounded-lg overflow-hidden">
+                        <div class="relative card-image">
+                            <img src="images/ngorongoro.jpg" alt="Mount Kilimanjaro with clouds covering its snowy peak" class="w-full h-64 object-cover">
+                            <div class="absolute top-4 right-4 bg-amber-500 text-white px-3 py-1 rounded-full text-sm font-bold">
+                                7 Days
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-green-800 mb-2">mikumi National Park</h3>
+                            <p class="text-gray-600 mb-4">Great wildlife  through the Machame route.</p>
+                            <div class="flex justify-between items-center">
+                               
+                                <button class="bg-green-700 hover:bg-green-800 text-white px-4 py-2 rounded-full text-sm transition duration-300 transform hover:scale-105">
+                                    Book Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Safari 3 -->
+                    <div class="safari-card bg-white rounded-lg overflow-hidden">
+                        <div class="relative card-image">
+                            <img src="images/jozani3.jpg" alt="Red Colobus monkeys in Jozani Forest" class="w-full h-64 object-cover">
+                            <div class="absolute top-4 right-4 bg-amber-500 text-white px-3 py-1 rounded-full text-sm font-bold">
+                                Half Day
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-green-800 mb-2">Jozani Forest Adventure</h3>
+                            <p class="text-gray-600 mb-4">Discover the unique Red Colobus monkeys, lush mangroves, and diverse wildlife of Jozani Forest.</p>
+                            <div class="flex justify-between items-center">
+                                <button class="bg-green-700 hover:bg-green-800 text-white px-4 py-2 rounded-full text-sm transition duration-300 transform hover:scale-105">
+                                    Book Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Safari 4 -->
+                    <div class="safari-card bg-white rounded-lg overflow-hidden">
+                        <div class="relative card-image">
+                            <img src="images/zanzibar1.jpg" alt="Zanzibar coastline with turquoise waters" class="w-full h-64 object-cover">
+                            <div class="absolute top-4 right-4 bg-amber-500 text-white px-3 py-1 rounded-full text-sm font-bold">
+                                6 Days
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-green-800 mb-2">Zanzibar historical charm</h3>
+                            <p class="text-gray-600 mb-4">Enjoy a beach holiday with historical charm and captivating scenery.</p>
+                            <div class="flex justify-between items-center">
+                                <button class="bg-green-700 hover:bg-green-800 text-white px-4 py-2 rounded-full text-sm transition duration-300 transform hover:scale-105">
+                                    Book Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Safari 5 -->
+                    <div class="safari-card bg-white rounded-lg overflow-hidden">
+                        <div class="relative card-image">
+                            <img src="images/spice2.jpg" alt="Zanzibar spice farm tour" class="w-full h-64 object-cover">
+                            <div class="absolute top-4 right-4 bg-amber-500 text-white px-3 py-1 rounded-full text-sm font-bold">
+                                3 Days
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-green-800 mb-2">Zanzibar Spice Farm</h3>
+                            <p class="text-gray-600 mb-4">Visit to discover the heart of Zanzibar's spice culture with a guided tour through lush plantations. Smell, taste, and learn about cloves, cinnamon.</p>
+                            <div class="flex justify-between items-center">
+                                <button class="bg-green-700 hover:bg-green-800 text-white px-4 py-2 rounded-full text-sm transition duration-300 transform hover:scale-105">
+                                    Book Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="carousel-controls">
+                <button class="carousel-btn" id="prevBtn">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="carousel-btn" id="nextBtn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            
+            <div class="text-center mt-12" data-aos="fade-up">
+                <a href="#gallery" class="bg-transparent hover:bg-green-800 text-green-800 hover:text-white font-semibold py-3 px-6 border-2 border-green-800 rounded-full transition duration-300 transform hover:scale-105">
+                    View All Safaris <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-8 md:mb-0 md:pr-8" data-aos="fade-right">
+                    <img src="images/zanzibar1.jpg" alt="Tourists in a safari vehicle watching giraffes in a wildlife park" class="rounded-lg shadow-lg w-full transform hover:scale-105 transition duration-700">
+                </div>
+                <div class="md:w-1/2" data-aos="fade-left">
+                    <h2 class="text-3xl font-bold text-green-800 mb-6">About Muhammed Tour & Safaris</h2>
+                    <p class="text-gray-600 mb-4">We enable you to experience the natural beauty of Tanzania with unique and exclusive perspectives. We have over 15 years of experience in organizing safaris.</p>
+                    <p class="text-gray-600 mb-6">We guarantee the best experience with our well-maintained vehicles, experienced guides, and quality accommodation throughout your safari.</p>
+                    <ul class="space-y-3">
+                        <li class="flex items-center"><i class="fas fa-check-circle text-amber-500 mr-3"></i> <span>Licensed and experienced guides</span></li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-amber-500 mr-3"></i> <span>Our vehicles are safari-optimized</span></li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-amber-500 mr-3"></i> <span>High-quality accommodation in all safaris</span></li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-amber-500 mr-3"></i> <span>Your safety is our priority</span></li>
+                    </ul>
+                    <a href="#about" class="inline-block mt-8 bg-amber-500 hover:bg-amber-600 text-white font-bold py-3 px-6 rounded-full transition duration-300 transform hover:scale-105">
+                        Read More About Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl font-bold text-green-800 mb-4">Our Safari Gallery</h2>
+                <div class="w-24 h-1 bg-amber-500 mx-auto"></div>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">View photos of our tourists during their exciting safaris.</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <div class="overflow-hidden rounded-lg shadow-md hover:shadow-xl transition duration-300" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="images/mnemba3.jpg" alt="Serengeti during sunrise" class="w-full h-48 object-cover hover:scale-105 transition duration-700">
+                </div>
+                <div class="overflow-hidden rounded-lg shadow-md hover:shadow-xl transition duration-300" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="images/zansafari.jpg" alt="Wild animals in Ngorongoro Crater" class="w-full h-48 object-cover hover:scale-105 transition duration-700">
+                </div>
+                <div class="overflow-hidden rounded-lg shadow-md hover:shadow-xl transition duration-300" data-aos="zoom-in" data-aos-delay="300">
+                    <img src="images/jozani2.jpg" alt="Tourists climbing Mount Kilimanjaro" class="w-full h-48 object-cover hover:scale-105 transition duration-700">
+                </div>
+                <div class="overflow-hidden rounded-lg shadow-md hover:shadow-xl transition duration-300" data-aos="zoom-in" data-aos-delay="400">
+                    <img src="images/aquqrimu2.jpg" alt="Zanzibar coastline" class="w-full h-48 object-cover hover:scale-105 transition duration-700">
+                </div>
+                <div class="overflow-hidden rounded-lg shadow-md hover:shadow-xl transition duration-300" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="images/visitors1.jpg" alt="Elephants in a wildlife park" class="w-full h-48 object-cover hover:scale-105 transition duration-700">
+                </div>
+                <div class="overflow-hidden rounded-lg shadow-md hover:shadow-xl transition duration-300" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="images/zanfood.jpg" alt="Safari vehicle in the park" class="w-full h-48 object-cover hover:scale-105 transition duration-700">
+                </div>
+                <div class="overflow-hidden rounded-lg shadow-md hover:shadow-xl transition duration-300" data-aos="zoom-in" data-aos-delay="300">
+                    <img src="images/zanzibar2.jpg" alt="Giraffes eating leaves" class="w-full h-48 object-cover hover:scale-105 transition duration-700">
+                </div>
+                <div class="overflow-hidden rounded-lg shadow-md hover:shadow-xl transition duration-300" data-aos="zoom-in" data-aos-delay="400">
+                    <img src="images/safari1.jpg" alt="Tourists enjoying evening" class="w-full h-48 object-cover hover:scale-105 transition duration-700">
+                </div>
+            </div>
+            
+            <div class="text-center mt-12" data-aos="fade-up">
+                <a href="#contact" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-3 px-6 rounded-full transition duration-300 transform hover:scale-105">
+                    Call Us For More Details
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl font-bold text-green-800 mb-4">Contact Us</h2>
+                <div class="w-24 h-1 bg-amber-500 mx-auto"></div>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">We're happy to listen and answer any questions about our safaris.</p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto bg-white rounded-lg shadow-lg overflow-hidden" data-aos="zoom-in">
+                <div class="md:flex">
+                    <div class="md:w-1/2 p-8 bg-green-800 text-white">
+                        <h3 class="text-2xl font-bold mb-6">Contact Information</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <i class="fas fa-map-marker-alt text-amber-400 mt-1 mr-4"></i>
+                                <div>
+                                    <h4 class="font-bold">Our Office</h4>
+                                    <p>Tunguu, Zanzibar</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-phone-alt text-amber-400 mt-1 mr-4"></i>
+                                <div>
+                                    <h4 class="font-bold">Phone</h4>
+                                    <p>+255 718 665 620</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-envelope text-amber-400 mt-1 mr-4"></i>
+                                <div>
+                                    <h4 class="font-bold">Email</h4>
+                                    <p>muhammedsalum625@gmail.com</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-10">
+                            <h3 class="text-2xl font-bold mb-4">Follow Us</h3>
+                            <div class="flex space-x-4">
+                                <a href="https://www.facebook.com/share/1BxfVFNu4J/" class="w-10 h-10 rounded-full bg-green-700 flex items-center justify-center hover:bg-amber-500 transition duration-300 transform hover:scale-110">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a href="https://www.instagram.com/muhammed_zanzibar/profilecard/?igsh=MWVyOXBxcTR1ZjExYg==" class="w-10 h-10 rounded-full bg-green-700 flex items-center justify-center hover:bg-amber-500 transition duration-300 transform hover:scale-110">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 rounded-full bg-green-700 flex items-center justify-center hover:bg-amber-500 transition duration-300 transform hover:scale-110">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a href="https://wa.me/255718665620" class="w-10 h-10 rounded-full bg-green-700 flex items-center justify-center hover:bg-green-500 transition duration-300 transform hover:scale-110">
+                                    <i class="fab fa-whatsapp"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="md:w-1/2 p-8">
+                        <h3 class="text-2xl font-bold text-green-800 mb-6">Send Us a Message</h3>
+                        <form class="space-y-4" id="contactForm">
+                            <div>
+                                <label for="name" class="block text-gray-700 mb-1">Full Name</label>
+                                <input type="text" id="name" class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-amber-500 transition duration-300" required>
+                            </div>
+                            <div>
+                                <label for="email" class="block text-gray-70 mb-1">Email Address</label>
+                                <input type="email" id="email" class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-amber-500 transition duration-300" required>
+                            </div>
+                            <div>
+                                <label for="subject" class="block text-gray-700 mb-1">Subject</label>
+                                <input type="text" id="subject" class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-amber-500 transition duration-300" required>
+                            </div>
+                            <div>
+                                <label for="message" class="block text-gray-700 mb-1">Message</label>
+                                <textarea id="message" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-amber-500 transition duration-300" required></textarea>
+                            </div>
+                            <button type="submit" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-3 px-6 rounded-full w-full transition duration-300 transform hover:scale-105">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl font-bold text-green-800 mb-4">Find Us</h2>
+                <div class="w-24 h-1 bg-amber-500 mx-auto"></div>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">Our offices are located in Tunguu, Zanzibar. Feel free to visit us.</p>
+            </div>
+            
+           <div class="rounded-lg overflow-hidden shadow-lg" data-aos="zoom-in">
+           <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.307788137117!2d39.2640!3d-6.1550!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x185c4c9f053bd8b7%3A0x1b9d5c2f3025b6cf!2sTunguu%2C%20Zanzibar!5e0!3m2!1sen!2stz!4v1692560000000!5m2!1sen!2stz" 
+              width="100%" 
+              height="450" 
+              style="border:0;" 
+               allowfullscreen="" 
+               loading="lazy" 
+               class="w-full">
+             </iframe>
+            </div>
+
+            
+            <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gray-100 p-6 rounded-lg text-center" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-map-marker-alt text-amber-500 text-3xl mb-4"></i>
+                    <h3 class="text-xl font-bold text-green-800 mb-2">Location</h3>
+                    <p class="text-gray-600">Tunguu, Zanzibar</p>
+                </div>
+                <div class="bg-gray-100 p-6 rounded-lg text-center" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-clock text-amber-500 text-3xl mb-4"></i>
+                    <h3 class="text-xl font-bold text-green-800 mb-2">Opening Hours</h3>
+                    <p class="text-gray-600">Monday - Friday: 8:00 AM - 5:00 PM</p>
+                    <p class="text-gray-600">Saturday: 9:00 AM - 2:00 PM</p>
+                </div>
+                <div class="bg-gray-100 p-6 rounded-lg text-center" data-aos="fade-up" data-aos-delay="300">
+                    <i class="fas fa-phone-alt text-amber-500 text-3xl mb-4"></i>
+                    <h3 class="text-xl font-bold text-green-800 mb-2">Emergency Phone</h3>
+                    <p class="text-gray-600">+255 718 665 620</p>
+                    <p class="text-gray-600">We're always available for you</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-green-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 rounded-full bg-amber-500 flex items-center justify-center mr-3">
+                            <i class="fas fa-mountain-sun text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">MUHAMMED TOUR & SAFARI</h3>
+                    </div>
+                    <p class="text-gray-300">We take you to the best safari experiences in Tanzania with professional service.</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-amber-400 transition duration-300">Home</a></li>
+                        <li><a href="#safaris" class="text-gray-300 hover:text-amber-400 transition duration-300">Safari Tours</a></li>
+                        <li><a href="#about" class="text-gray-300 hover:text-amber-400 transition duration-300">About Us</a></li>
+                        <li><a href="#contact" class="text-gray-300 hover:text-amber-400 transition duration-300">Contact</a></li>
+                        <li><a href="#gallery" class="text-gray-300 hover:text-amber-400 transition duration-300">Gallery</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Safari Tours</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-amber-400 transition duration-300">Serengeti</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-amber-400 transition duration-300">Mnemba Island</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-amber-400 transition duration-300">Ngorongoro</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-amber-400 transition duration-300">Zanzibar</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Join Our Newsletter</h4>
+                    <p class="text-gray-300 mb-4">Subscribe to our newsletter for updates and safari events.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email address" class="px-4 py-2 rounded-l-full w-full focus:outline-none text-gray-800">
+                        <button class="bg-amber-500 hover:bg-amber-600 px-4 rounded-r-full transition duration-300">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-green-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-300 mb-4 md:mb-0">© 2023 Muhammed Tour & Safaris. All rights reserved.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-300 hover:text-amber-400 transition duration-300">Terms & Conditions</a>
+                    <a href="#" class="text-gray-300 hover:text-amber-400 transition duration-300">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-8 right-8 w-12 h-12 bg-amber-500 text-white rounded-full shadow-lg hidden z-50 transition duration-300 transform hover:scale-110">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/255718665620" class="fixed bottom-24 right-8 w-12 h-12 bg-green-500 text-white rounded-full shadow-lg z-50 flex items-center justify-center transition duration-300 transform hover:scale-110">
+        <i class="fab fa-whatsapp text-xl"></i>
+    </a>
+
+    <script>
+        // Initialize AOS animations
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800,
+                easing: 'ease-in-out',
+                once: true
+            });
+        });
+        
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobileMenuButton');
+        const closeMenuButton = document.getElementById('closeMenuButton');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuButton.addEventListener('click', function() {
+            mobileMenu.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        });
+        
+        closeMenuButton.addEventListener('click', function() {
+            mobileMenu.classList.remove('open');
+            document.body.style.overflow = 'auto';
+        });
+        
+        // Close mobile menu when clicking on links
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                mobileMenu.classList.remove('open');
+                document.body.style.overflow = 'auto';
+            });
+        });
+        
+        // Back to Top Button
+        window.addEventListener('scroll', function() {
+            const backToTopButton = document.getElementById('backToTop');
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.remove('hidden');
+            } else {
+                backToTopButton.classList.add('hidden');
+            }
+        });
+        
+        document.getElementById('backToTop').addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Form Submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message. We will contact you soon!');
+            this.reset();
+        });
+        
+        // Safari carousel functionality
+        const carousel = document.getElementById('safariCarousel');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        
+        prevBtn.addEventListener('click', () => {
+            carousel.scrollBy({ left: -320, behavior: 'smooth' });
+        });
+        
+        nextBtn.addEventListener('click', () => {
+            carousel.scrollBy({ left: 320, behavior: 'smooth' });
+        });
+        
+        // Hero slider functionality
+        const heroSlides = document.querySelectorAll('.hero-slide');
+        const sliderDots = document.querySelectorAll('.slider-dot');
+        let currentSlide = 0;
+        
+        function showSlide(index) {
+            // Hide all slides
+            heroSlides.forEach(slide => {
+                slide.style.opacity = '0';
+            });
+            
+            // Remove active class from all dots
+            sliderDots.forEach(dot => {
+                dot.classList.remove('active');
+            });
+            
+            // Show the selected slide
+            heroSlides[index].style.opacity = '1';
+            
+            // Add active class to the selected dot
+            sliderDots[index].classList.add('active');
+            
+            currentSlide = index;
+        }
+        
+        function nextSlide() {
+            let nextIndex = (currentSlide + 1) % heroSlides.length;
+            showSlide(nextIndex);
+        }
+        
+        // Add click events to slider dots
+        sliderDots.forEach(dot => {
+            dot.addEventListener('click', function() {
+                let slideIndex = parseInt(this.getAttribute('data-index'));
+                showSlide(slideIndex);
+            });
+        });
+        
+        // Auto advance slides
+        setInterval(nextSlide, 5000);
+        
+        // Show first slide initially
+        showSlide(0);
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
